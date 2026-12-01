@@ -324,7 +324,6 @@
     "**/.jj",
     "**/CVS",
     // DEVELOPMENT ENVIRONMENTS & TOOLS
-    "**/.vite-hooks",
     "**/.direnv/*",
     "**/.venv",
     "**/.pixi",
@@ -335,7 +334,6 @@
     "**/.settings",
     "**/*.tsbuildinfo",
     "**/.vscode",
-    "**/node_modules",
     // SYSTEM FILES
     "**/.DS_Store",
     "**/Thumbs.db",
