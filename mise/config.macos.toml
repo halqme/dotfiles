@@ -35,7 +35,8 @@ preferred_view_style = "column"
 
 [bootstrap.macos.keyboard]
 key_repeat = 2
-initial_key_repeat = 15
+# Not the fastest delay: a late Bluetooth key-up becomes one extra character.
+initial_key_repeat = 68
 fn_state = true
 
 [bootstrap.macos.trackpad]
