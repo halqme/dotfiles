@@ -12,6 +12,7 @@ login_shell = "/bin/zsh"
 "~/.config/direnv/direnv.toml" = { source = "~/.dotfiles/config/direnv/direnv.toml", mode = "symlink" }
 "~/.config/direnv/direnvrc" = { source = "~/.dotfiles/config/direnv/direnvrc", mode = "symlink" }
 "~/.ssh/config" = { source = "~/.dotfiles/config/ssh/config", mode = "symlink" }
+"~/.config/secure-enclave-key/config.json" = { source = "~/.dotfiles/config/secure-enclave-key/config.json", mode = "symlink" }
 "~/.gitconfig/darwin" = { block = '''
 [include]
     path = ~/.config/git/darwin.gitconfig
@@ -67,6 +68,7 @@ aube = "latest"
 "brew:lsd" = "latest"
 "brew:lazygit" = "latest"
 "brew:powerlevel10k" = "latest"
+"brew:x-ryoppippi/tap/secure-enclave-key" = "latest"
 "brew:yazi" = "latest"
 "brew:zoxide" = "latest"
 "brew:zsh-autosuggestions" = "latest"
@@ -111,7 +113,6 @@ aube = "latest"
 "brew-cask:popclip" = "latest"
 "brew-cask:prismlauncher" = "latest"
 "brew-cask:rectangle-pro" = "latest"
-"brew-cask:secretive" = "latest"
 "brew-cask:shottr" = "latest"
 "brew-cask:suspicious-package" = "latest"
 "brew-cask:tailscale-app" = "latest"
