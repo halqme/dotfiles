@@ -12,12 +12,7 @@ Use `agent-desktop` to see and operate desktop apps. Before the first use, run `
 
 ## Linear
 
-- Tasks and shared context live in Linear (workspace: halm). Linear is the source of truth, not chat.
-- Before working, read the issue (description and all comments) and the `Agent Shared Context` document.
-- Record progress, decisions with reasons, and questions as issue comments. After editing a description, add a one-line comment saying what changed.
-- End every comment with `— by <your name>`.
-- Never mark an issue Done. The human does.
-- Follow the `coordinate-in-linear` skill for the full procedure.
+- The rules for working with issues live in the Linear document `Agent Shared Context` (workspace: halm). Before non-trivial work, read it through the `coordinate-in-linear` skill and follow it. It overrides this file.
 
 ## Terminal Multiplexer
 
