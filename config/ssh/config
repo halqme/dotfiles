@@ -5,9 +5,6 @@ Host *
   Compression no
   ForwardAgent no
   HashKnownHosts yes
+  IdentityAgent ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
   ServerAliveCountMax 3
   ServerAliveInterval 60
-
-# Written by `secure-enclave-key apply` (IdentityFile + SecurityKeyProvider).
-Match all
-  Include secure-enclave-key/config

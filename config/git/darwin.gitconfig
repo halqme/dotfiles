@@ -1,11 +1,10 @@
 [core]
     fsmonitor = true
 [user]
-    signingkey = ~/.ssh/id_enclave_key
+    signingkey = ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/6057ce14894fb07471677b81fb3d0f33.pub
 [commit]
     gpgsign = true
 [gpg]
     format = ssh
 [gpg "ssh"]
-    program = secure-enclave-key-git-sign
     allowedSignersFile = ~/.ssh/allowed_signers
