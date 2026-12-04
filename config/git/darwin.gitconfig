@@ -1,7 +1,7 @@
 [core]
     fsmonitor = true
 [user]
-    signingkey = ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/6057ce14894fb07471677b81fb3d0f33.pub
+    signingkey = ~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/PublicKeys/77a765ab7b0748b841780731e1f8fef1.pub
 [commit]
     gpgsign = true
 [gpg]
