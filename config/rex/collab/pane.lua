@@ -95,6 +95,76 @@ function M.blocks(session_id)
   return list, nil, view
 end
 
+-- Panes that a key opens and the same key closes are found again by their
+-- label, which starts with a prefix that names the key's job. That keeps the
+-- toggle working after a config reload, with no state to lose.
+
+-- labeled returns the panes in block_id's window whose label starts with
+-- prefix.
+function M.labeled(session_id, block_id, prefix)
+  local blocks = M.blocks(session_id) or {}
+  local window_id
+  for _, b in ipairs(blocks) do
+    if b.block_id == block_id then window_id = b.window_id end
+  end
+  local found = {}
+  for _, b in ipairs(blocks) do
+    if b.window_id == window_id and (b.label or ""):sub(1, #prefix) == prefix then
+      found[#found + 1] = b
+    end
+  end
+  return found
+end
+
+-- close closes panes so that Undo Close can bring them back.
+function M.close(session_id, blocks)
+  for _, b in ipairs(blocks) do
+    rex.call("block.close", { session_id = session_id, block_id = b.block_id, undoable = true })
+  end
+end
+
+-- toggle_off closes the panes labeled prefix in the focused pane's window and
+-- returns true, or returns false when there are none.
+function M.toggle_off(ctx, prefix)
+  local open = M.labeled(ctx.session_id, ctx.block_id, prefix)
+  if #open == 0 then return false end
+  M.close(ctx.session_id, open)
+  return true
+end
+
+-- split opens one terminal pane beside the focused one. spec holds label,
+-- cwd, command, direction ("horizontal" or "vertical"), side ("before" or
+-- "after"), ratio (the before part's share), keep_open (leave the pane open
+-- after its program exits), and focus.
+function M.split(ctx, spec)
+  local options = { cwd = spec.cwd, command = spec.command }
+  if spec.keep_open then options.exit = { on_completion = false } end
+  return rex.session.new_split({
+    session_id = ctx.session_id,
+    anchor_id = spec.anchor or ctx.block_id,
+    direction = spec.direction or "horizontal",
+    side = spec.side or "after",
+    ratio = spec.ratio or 0.5,
+    focus = spec.focus or false,
+    layout = rex.layout.block({
+      flavor = "com.superlogical.terminal.shell",
+      label = spec.label,
+      options = options,
+    }),
+  })
+end
+
+-- context returns the focused pane's directory and the top of its Git
+-- checkout, or raises an error that names the action.
+function M.context(name, ctx, need_repo)
+  if ctx.block_id == nil then M.fail(name, "no focused pane") end
+  local dir = M.cwd(ctx.block_id)
+  if dir == nil then M.fail(name, "cannot tell the focused pane's directory") end
+  local root = M.repo_root(dir)
+  if root == nil and need_repo then M.fail(name, M.short(dir) .. " is not in a Git repository") end
+  return dir, root
+end
+
 -- agent returns the program-status record of the coding agent running in a
 -- pane, such as { app = "claude-code", state = "working" }, or nil.
 function M.agent(block_id)
