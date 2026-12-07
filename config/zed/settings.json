@@ -1,6 +1,10 @@
 {
   // CORE EDITOR SETTINGS
   // Workspace & Session Management
+  "reduce_motion": "on",
+  "cursor_animation": {
+    "enabled": false
+  },
   "diff_view_style": "split",
   "proxy": "",
   "cli_default_open_behavior": "new_window",
@@ -125,8 +129,8 @@
   // EDITOR BEHAVIOR & INTERACTION
   // Cursor & Selection
   "cursor_blink": true,
-  "cursor_shape": "block",
-  "multi_cursor_modifier": "alt",
+  "cursor_shape": "bar",
+  "multi_cursor_modifier": "cmd_or_ctrl",
   "current_line_highlight": "gutter",
   "selection_highlight": true,
   // Mouse & Input Behavior
@@ -515,7 +519,14 @@
         "enabled": true,
         "background_coloring": "indent_aware",
         "coloring": "disabled"
-      }
+      },
+      "language_servers": [
+        // Enable ty, disable basedpyright, and enable all other
+        // language servers that are enabled by default (e.g. ruff).
+        "ty",
+        "!basedpyright",
+        "..."
+      ]
     },
     "Markdown": {
       "format_on_save": "on",

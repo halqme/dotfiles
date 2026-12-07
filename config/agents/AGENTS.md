@@ -12,7 +12,7 @@ Use `agent-desktop` to see and operate desktop apps. Before the first use, run `
 
 ## Linear
 
-- The rules for working with issues live in the Linear document `Agent Shared Context` (workspace: halm). Before non-trivial work, read it through the `coordinate-in-linear` skill and follow it. It overrides this file.
+- The rules for working with issues live in the Linear document `Agent Shared Context` (workspace: raspier). Before non-trivial work, read it through the `coordinate-in-linear` skill and follow it. It overrides this file.
 
 ## Terminal Multiplexer
 
