@@ -6,14 +6,12 @@
     "enabled": false
   },
   "diff_view_style": "split",
-  "proxy": "",
-  "cli_default_open_behavior": "new_window",
+  "cli_default_open_behavior": "existing_window",
   "document_symbols": "on",
-  "vim_mode": true,
   "buffer_font_size": 14.0,
   "redact_private_values": true,
-  "use_system_prompts": false,
-  "use_system_path_prompts": false,
+  "use_system_prompts": true,
+  "use_system_path_prompts": true,
   "when_closing_with_no_tabs": "keep_window_open",
   "agent_buffer_font_size": 11.0,
   "agent_ui_font_size": 13.0,
@@ -27,7 +25,7 @@
   "image_viewer": {
     "unit": "decimal"
   },
-  "colorize_brackets": false,
+  "colorize_brackets": true,
   "git_panel": {
     "group_by": "none",
     "dock": "left",
@@ -48,12 +46,8 @@
   "close_on_file_delete": true,
   // VISUAL APPEARANCE & THEMING
   // Theme & Color Scheme
-  "theme": {
-    "mode": "system",
-    "light": "Flexoki Light",
-    "dark": "Flexoki Dark"
-  },
-  "icon_theme": "Catppuccin Frappé",
+  "theme": "Ayu Mirage",
+  "icon_theme": "Catppuccin Mocha",
   // Font Configuration
   "buffer_font_family": "Moralerspace Argon",
   "buffer_font_features": {
@@ -191,49 +185,9 @@
   // Signature Help
   "auto_signature_help": true,
   // Language Server Protocol
-  "enable_language_server": true,
-  "lsp_highlight_debounce": 60,
-  "lsp": {
-    "vtsls": {
-      "settings": {
-        "typescript": {
-          "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
-        },
-        "javascript": {
-          "updateImportsOnFileMove": {
-            "enabled": "always"
-          }
-        }
-      },
-      "enable_lsp_tasks": true
-    },
-    "oxlint": {
-      "initialization_options": {
-        "settings": {
-          "run": "onType",
-          "fixKind": "safe_fix",
-          "typeAware": true,
-          "unusedDisableDirectives": "deny"
-        }
-      }
-    },
-    "oxfmt": {
-      "initialization_options": {
-        "settings": {
-          "run": "onSave"
-        }
-      }
-    },
-    "eslint": {
-      "settings": {
-        "onIgnoredFiles": "off"
-      }
-    }
-  },
+  "enable_language_server": false,
   "global_lsp_settings": {
-    "button": true
+    "button": false
   },
   // Code Actions & Formatting
   "format_on_save": "off",
@@ -252,39 +206,9 @@
   // Hover & Help
   "hover_popover_enabled": false,
   "hover_popover_delay": 200,
-  // Inlay Hints
-  "inlay_hints": {
-    "show_value_hints": true,
-    "enabled": true,
-    "show_type_hints": false,
-    "show_parameter_hints": true,
-    "show_other_hints": false,
-    "show_background": false,
-    "edit_debounce_ms": 500,
-    "scroll_debounce_ms": 50,
-    "toggle_on_modifiers_press": {
-      "control": true,
-      "shift": true,
-      "alt": true,
-      "platform": true,
-      "function": true
-    }
-  },
   // DIAGNOSTICS & ERROR HANDLING
   "diagnostics": {
-    "button": true,
-    "include_warnings": true,
-    "lsp_pull_diagnostics": {
-      "enabled": true,
-      "debounce_ms": 50
-    },
-    "inline": {
-      "enabled": true,
-      "update_debounce_ms": 150,
-      "padding": 3,
-      "min_column": 0,
-      "max_severity": "warning"
-    }
+    "button": false
   },
   // SEARCH & NAVIGATION
   // Search Configuration
@@ -305,20 +229,6 @@
     "include_ignored": "smart"
   },
   // FILE SYSTEM & PROJECT MANAGEMENT
-  // File Type Associations
-  "file_types": {
-    "JSONC": [
-      "**/.zed/**/*.json",
-      "**/zed/**/*.json",
-      "**/Zed/**/*.json",
-      "**/.vscode/**/*.json",
-      "**/.editorconfig"
-    ],
-    "Shell Script": [".env.*", ".dev.vars*"],
-    "TOML": ["**/ghostty/config"],
-    "AsciiDoc": ["*.adoc", "*.asciidoc"],
-    "Markdown": ["*.md"]
-  },
   // File Scanning
   "file_scan_exclusions": [
     // VERSION CONTROL SYSTEMS
@@ -340,11 +250,8 @@
     "**/.vscode",
     // SYSTEM FILES
     "**/.DS_Store",
-    "**/Thumbs.db",
-    // BUILD & CACHE DIRECTORIES
-    "**/.cache"
+    "**/Thumbs.db"
   ],
-  "file_scan_inclusions": [".env.*", ".dev.vars.*", "docker-compose.*.yml"],
   // VERSION CONTROL (GIT)
   "git": {
     "diff_base": "head",
@@ -366,251 +273,14 @@
     "path_style": "file_name_first"
   },
   // LANGUAGE-SPECIFIC SETTINGS
-  "languages": {
-    "CSS": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "GraphQL": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "HTML": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "JavaScript": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        },
-        {
-          "code_action": "source.fixAll.oxc"
-        }
-      ]
-    },
-    "JSON": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "JSONC": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "TypeScript": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ],
-      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."]
-    },
-    "TSX": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ],
-      "language_servers": ["typescript-ls", "!vtsls", "!typescript-language-server", "..."]
-    },
-    "Vue.js": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "YAML": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ],
-      "indent_guides": {
-        "enabled": true,
-        "background_coloring": "indent_aware",
-        "coloring": "disabled"
-      }
-    },
-    "Haskell": {
-      "indent_guides": {
-        "enabled": true,
-        "background_coloring": "indent_aware",
-        "coloring": "disabled"
-      }
-    },
-    "Python": {
-      "indent_guides": {
-        "enabled": true,
-        "background_coloring": "indent_aware",
-        "coloring": "disabled"
-      },
-      "language_servers": [
-        // Enable ty, disable basedpyright, and enable all other
-        // language servers that are enabled by default (e.g. ruff).
-        "ty",
-        "!basedpyright",
-        "..."
-      ]
-    },
-    "Markdown": {
-      "format_on_save": "on",
-      "use_on_type_format": true,
-      "indent_guides": {
-        "coloring": "fixed",
-        "background_coloring": "indent_aware"
-      },
-      "remove_trailing_whitespace_on_save": false,
-      "hard_tabs": true,
-      "enable_language_server": true,
-      "language_servers": ["oxfmt"],
-      "soft_wrap": "editor_width",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "MDX": {
-      "format_on_save": "on",
-      "prettier": {
-        "allowed": false
-      },
-      "formatter": [
-        {
-          "language_server": {
-            "name": "oxfmt"
-          }
-        }
-      ]
-    },
-    "Mojo": {
-      "hard_tabs": true,
-      "tab_size": 4,
-      "use_autoclose": true
-    },
-    "Astro": {
-      "code_actions_on_format": {
-        "source.fixAll.eslint": false
-      },
-      "language_servers": ["astro-language-server"],
-      "formatter": "language_server"
-    },
-    "Zig": {
-      "tab_size": 4,
-      "hard_tabs": true
-    },
-    "Nix": {
-      "formatter": {
-        "external": {
-          "command": "alejandra",
-          "arguments": ["--quiet", "--"]
-        }
-      },
-      "language_servers": ["nil", "nixd"]
-    }
-  },
   "completion_menu_scrollbar": "auto",
+  "enable_language_server": false,
+  "formatter": "none",
+  "format_on_save": "off",
+  "show_completions_on_input": false,
+  "inlay_hints": { "enabled": false },
+  "semantic_tokens": "off",
   // EXTENSIONS & PLUGINS
-  "auto_install_extensions": {
-    "asciidoc": true,
-    "color-highlight": true,
-    "color-lsp": true,
-    "csv": true,
-    "d2": true,
-    "docker-compose": true,
-    "dockerfile": true,
-    "git-firefly": true,
-    "github-actions": true,
-    "html": true,
-    "ini": true,
-    "jsonl": true,
-    "make": true,
-    "mdx": true,
-    "python": true,
-    "rainbow-csv": true,
-    "toml": true
-  },
   // PANELS & DOCK CONFIGURATION
   // Project Panel
   "project_panel": {
@@ -657,56 +327,8 @@
   "show_edit_predictions": false,
   // AI AGENT & ASSISTANCE
   "disable_ai": true,
-  "language_models": {
-    "open_router": {
-      "api_url": "https://openrouter.ai/api/v1",
-      "available_models": []
-    },
-    "llama.cpp": {
-      "context_window": 32000,
-      "auto_discover": true
-    }
-  },
   "agent": {
-    "button": false,
-    "sandbox_permissions": {
-      "network_hosts": [
-        "crates.io",
-        "static.crates.io",
-        "github.com",
-        "*.github.com",
-        "*.githubusercontent.com"
-      ]
-    },
-    "tool_permissions": {
-      "tools": {
-        "skill": {
-          "default": "allow"
-        },
-        "terminal": {
-          "default": "allow"
-        }
-      }
-    },
-    "default_model": {
-      "provider": "llama.cpp",
-      "model": "LiquidAI/LFM3-1.7B-GGUF:Q4_0",
-      "enable_thinking": false
-    },
-    "dock": "right",
-    "threads_sidebar": {
-      "position": "right"
-    },
-    "flexible": true,
-    "default_profile": "write",
-    "commit_message_model": {
-      "provider": "llama.cpp",
-      "model": "LiquidAI/LFM3-Omni-2B-GGUF:Q4_0",
-      "enable_thinking": false,
-      "effort": "none"
-    },
-    "commit_message_include_project_rules": true,
-    "commit_message_instructions": "See how a minor change to your commit message style can make you a better programmer. Use structured commit messages in the format `<type>[optional scope]: <description>`, with types such as `feat`, `fix`, and `docs`, and use `!` or `BREAKING CHANGE:` to explicitly indicate breaking changes."
+    "button": false
   },
   "agent_servers": {},
   "context_servers": {},
@@ -717,11 +339,6 @@
     "button": true,
     "stepping_granularity": "line",
     "save_breakpoints": true
-  },
-  // Journal
-  "journal": {
-    "path": "~/Library/Mobile Documents/iCloud~com~talex~www~noteshub/Documents/Knowledge",
-    "hour_format": "hour24"
   },
   // TERMINAL CONFIGURATION
   "terminal": {
@@ -772,7 +389,7 @@
     "metrics": false
   },
   // INPUT & ACCESSIBILITY
-  "helix_mode": false,
+  "vim_mode": true,
   "relative_line_numbers": "enabled",
   "vim": {
     "cursor_shape": {
