@@ -58,10 +58,8 @@ neovim = "stable"
 nushell = "latest"
 ripgrep = "latest"
 
-# Nix tooling for project flakes. mise's own Nix store holds it, so no Nix is needed.
+# Nix formatter. mise's own Nix store holds it, so no Nix is needed.
 "nix:alejandra" = "latest"
-"nix:nil" = "latest"
-"nix:nixd" = "latest"
 
 [bootstrap.packages]
 "brew:age" = "latest"
