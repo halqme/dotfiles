@@ -1,7 +1,13 @@
 {
   "React Component": {
     "prefix": "rc",
-    "body": ["export function ${1:Component}({$2}:{$2}){", "\t$6", "\treturn(", "\t\t$0", "}"],
+    "body": [
+      "export function ${1:Component}({$2}:{$2}){",
+      "\t$6",
+      "\treturn(",
+      "\t\t$0",
+      "}"
+    ],
     "description": "React Component"
   },
   "React Router Component": {

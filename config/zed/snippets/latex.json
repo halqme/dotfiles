@@ -106,7 +106,12 @@
   },
   "Equation": {
     "prefix": "center",
-    "body": ["\\begin{equation}", "\t${0:equation}", "\t\\label{eq:${1:label}}", "\\end{equation}"],
+    "body": [
+      "\\begin{equation}",
+      "\t${0:equation}",
+      "\t\\label{eq:${1:label}}",
+      "\\end{equation}"
+    ],
     "description": "Insert an equation with label."
   },
   "Position Center": {

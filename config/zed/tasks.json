@@ -35,7 +35,11 @@
   {
     "label": "lualatex build",
     "command": "mkdir -p $(echo $ZED_DIRNAME)/dist && lualatex",
-    "args": ["--recorder", "--output-directory=$(echo $ZED_DIRNAME)/dist", "$ZED_FILENAME"],
+    "args": [
+      "--recorder",
+      "--output-directory=$(echo $ZED_DIRNAME)/dist",
+      "$ZED_FILENAME"
+    ],
     "cwd": "$ZED_DIRNAME",
     "tags": ["latex-build"],
     "reveal": "no_focus"

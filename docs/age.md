@@ -31,6 +31,7 @@ aged -o .env .env.age
 ```
 
 これらはエイリアス。以下が登録されている。
+
 ```shell
 alias agec="age -R ~/.config/age/recipient.txt"
 alias aged="age --decrypt -i ~/.config/age/identity.age"
@@ -43,6 +44,7 @@ agec -o .env.age .env
 ```
 
 ## バックアップ
+
 公開鍵は mise dotfiles で管理される（`config/age/recipient.txt`）。
 秘密鍵は自分でどうにかすること。
 

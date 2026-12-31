@@ -2,12 +2,12 @@
 
 [mise bootstrap](https://mise.jdx.dev/bootstrap.html) manages packages, dotfile links, shell activation, and setup tasks. Nix itself is installed outside this repository and used per project (for example, `use flake` in a project's `.envrc`).
 
-| Component | Responsibility |
-| --- | --- |
-| `mise/config.toml` | Shared dotfiles, Git defaults, Zsh activation, Vite+, and global packages |
-| `mise/config.linux.toml` | Linux packages and Zsh plugins |
+| Component                | Responsibility                                                                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `mise/config.toml`       | Shared dotfiles, Git defaults, Zsh activation, Vite+, and global packages                                                           |
+| `mise/config.linux.toml` | Linux packages and Zsh plugins                                                                                                      |
 | `mise/config.macos.toml` | Development tool defaults, Homebrew formulae and casks, Nix tooling, macOS settings, Git signing, SSH, direnv, and Nix config links |
-| `config/` | Shell, prompt, editor, terminal, Git, SSH, direnv, and global agent instructions |
+| `config/`                | Shell, prompt, editor, terminal, Git, SSH, direnv, and global agent instructions                                                    |
 
 Platform configs load automatically through `mise/miserc.toml`. On macOS, mise provides personal defaults for Go, Nim, and Rust; each project's `mise.toml` can select its own versions.
 
