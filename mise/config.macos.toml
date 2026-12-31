@@ -43,6 +43,10 @@ fn_state = true
 tap_to_click = true
 three_finger_drag = true
 
+[settings]
+# The `nix:` tool backend is experimental.
+experimental = true
+
 [tools]
 go = "latest"
 zig = "0.17.0"
@@ -53,6 +57,11 @@ jdix = "latest"
 neovim = "stable"
 nushell = "latest"
 ripgrep = "latest"
+
+# Nix tooling for project flakes. mise's own Nix store holds it, so no Nix is needed.
+"nix:alejandra" = "latest"
+"nix:nil" = "latest"
+"nix:nixd" = "latest"
 
 [bootstrap.packages]
 "brew:age" = "latest"
@@ -73,12 +82,6 @@ ripgrep = "latest"
 "brew:zsh-autosuggestions" = "latest"
 "brew:zsh-completions" = "latest"
 "brew:zsh-fast-syntax-highlighting" = "latest"
-
-# Nix tooling for project flakes, installed into the user's `nix profile`.
-"nix:alejandra" = "latest"
-"nix:nil" = "latest"
-"nix:nixd" = "latest"
-"nix:comma" = "latest"
 
 # GUI applications
 "brew-cask:adguard" = "latest"

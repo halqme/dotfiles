@@ -66,7 +66,7 @@ Install the macOS development tool defaults with `mise install`. Packages are ch
 
 On macOS, bootstrap also links `config/git/darwin.gitconfig` (Secretive SSH signing), `~/.ssh/config`, and the direnv configuration. mise installs direnv; `config/direnv/direnvrc` adds `use_age` for age-encrypted `.env.age` files. See [`docs/git&verify.md`](docs/git&verify.md) for SSH keys and Git signing.
 
-Bootstrap links `config/nix` to `~/.config/nix`, which enables `nix-command` and flakes, and installs nil, nixd, and alejandra into the user's `nix profile` as `nix:` packages. The `nix:` manager needs those features, so a dry run on a new Mac fails until the link exists; run `mise bootstrap dotfiles apply` first. Project toolchains belong in each project's flake.
+nil, nixd, and alejandra are `nix:` entries in mise `[tools]`; mise installs them into its own store, without Nix. That backend is experimental, so `mise/config.macos.toml` turns on mise's `experimental` setting. Bootstrap still links `config/nix` to `~/.config/nix` for an installed Nix. Project toolchains belong in each project's flake.
 
 Bootstrap also links `bin/flx` to `~/.local/bin/flx`. `flx <command>` runs a command in the dev shell of the enclosing flake through jdix. It prepares the shell once and reuses it until a tracked `.nix` file or `flake.lock` changes; `flx --refresh <command>` prepares it again. `use flake` in an `.envrc` loads the same shell and supports only the flake's default one.
 
