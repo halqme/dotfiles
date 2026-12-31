@@ -81,15 +81,14 @@ mise bootstrap status
 
 `"latest"` leaves a system package unpinned; bootstrap installs missing packages rather than upgrading the whole OS. Plugin repositories without a pinned ref can be refreshed explicitly with `mise bootstrap --update`.
 
-Run the isolated bootstrap checks with mise 2026.10.14 or newer, Zsh, Git, and Python 3.8+ available:
+Run the tests with mise 2026.10.14 or newer, Zsh, Git, and Python 3.8+ available:
 
 ```sh
-python3 -B tests/test_bootstrap.py
+python3 -B -m unittest discover -s tests
 ```
 
-The checks use temporary homes and real mise commands for config discovery,
-links, shell activation, conflicts, and repeat runs. Plugin repositories are
-cloned from local Git fixtures with distinct pinned refs. Installer downloads
-and the macOS `brew` command use local fixtures to check arguments, failure
-handling, and cleanup without running remote installers or real package
-managers. CI runs them on macOS and Linux.
+They cover only the imperative parts: the Vite+ install task, the `vp` plugin,
+and the Zsh scripts. What the mise config declares (links, packages,
+repositories, settings) is mise's to guarantee and has no tests here. They use
+temporary homes and replace curl and `vp` with the scripts in
+`tests/fixtures`. CI runs them on macOS and Linux.
