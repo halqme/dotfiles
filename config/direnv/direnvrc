@@ -26,18 +26,14 @@ use_age() {
   return "$status"
 }
 
-# Load the default dev shell of the flake that `flx` captured, without stdenv function bodies.
+# Load a flake dev shell that `flx` prepared, without stdenv function bodies.
 # Those helpers use bash 4's `;&`, which macOS /bin/bash 3.2 cannot parse.
 # Runtime only needs the variable assignments and shellHook.
 use_flake() {
   local env result temp
-  if [ "$#" -gt 0 ]; then
-    log_error "use flake: only the default dev shell of the enclosing flake is supported"
-    return 1
-  fi
   watch_file flake.nix
   watch_file flake.lock
-  env="$(flx --print-env)" || return $?
+  env="$(flx --print-env "$@")" || return $?
   result="$(awk '
     /^[A-Za-z_][A-Za-z0-9_]* \(\)$/ { skip = 1; next }
     skip && /^\{$/ { next }

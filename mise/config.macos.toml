@@ -11,7 +11,6 @@ login_shell = "/bin/zsh"
 "~/.config/nix" = { source = "~/.dotfiles/config/nix", mode = "symlink" }
 "~/.config/direnv/direnv.toml" = { source = "~/.dotfiles/config/direnv/direnv.toml", mode = "symlink" }
 "~/.config/direnv/direnvrc" = { source = "~/.dotfiles/config/direnv/direnvrc", mode = "symlink" }
-"~/.local/bin/flx" = { source = "~/.dotfiles/bin/flx", mode = "symlink" }
 "~/.ssh/config" = { source = "~/.dotfiles/config/ssh/config", mode = "symlink" }
 "~/.gitconfig/darwin" = { block = '''
 [include]
@@ -54,6 +53,7 @@ ruby = "latest"
 
 direnv = "latest"
 jdix = "latest"
+"go:github.com/halqme/flx" = "latest"
 neovim = "stable"
 nushell = "latest"
 ripgrep = "latest"
