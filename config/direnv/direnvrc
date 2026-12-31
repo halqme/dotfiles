@@ -26,25 +26,28 @@ use_age() {
   return "$status"
 }
 
-# Load a flake dev shell without stdenv function bodies.
+# Load the default dev shell of the flake that `flx` captured, without stdenv function bodies.
 # Those helpers use bash 4's `;&`, which macOS /bin/bash 3.2 cannot parse.
 # Runtime only needs the variable assignments and shellHook.
 use_flake() {
-  local layout result
+  local env result temp
+  if [ "$#" -gt 0 ]; then
+    log_error "use flake: only the default dev shell of the enclosing flake is supported"
+    return 1
+  fi
   watch_file flake.nix
   watch_file flake.lock
-  layout="$(direnv_layout_dir)"
-  mkdir -p "$layout"
-  result="$(nix --extra-experimental-features "nix-command flakes" print-dev-env --profile "$layout/flake-profile" "$@")" || return $?
-  result="$(printf '%s\n' "$result" | awk '
+  env="$(flx --print-env)" || return $?
+  result="$(awk '
     /^[A-Za-z_][A-Za-z0-9_]* \(\)$/ { skip = 1; next }
     skip && /^\{$/ { next }
     skip && /^}$/ { skip = 0; next }
     skip { next }
     { print }
-  ')"
+  ' "$env")" || return $?
+  # The script moves the temporary directory; put the caller's back.
+  temp="$(export -p | grep -E '^declare -x (TMP|TMPDIR|TEMP|TEMPDIR)=')"
   eval "$result"
-  # refresh the gcroot mtime so age-based GC (e.g. nh clean) keeps it; -h because the target is in the read-only store
-  touch -h "$layout/flake-profile"
-  nix --extra-experimental-features "nix-command flakes" profile wipe-history --profile "$layout/flake-profile"
+  unset NIX_BUILD_TOP TMP TMPDIR TEMP TEMPDIR
+  eval "${temp//declare -x/export}"
 }

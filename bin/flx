@@ -1,0 +1,80 @@
+#!/bin/bash
+# Run a command in the dev shell of the enclosing flake: flx [--refresh] <command> [args...]
+#
+# `jdix dev` prepares its inputs again on every start in terminals whose files macOS labels
+# with com.apple.provenance (Rex, Ghostty). This captures the shell once and reuses it until
+# a tracked .nix file or flake.lock changes. The profile keeps it across `jdix store gc`.
+# Like `nix develop`, it runs the flake's shellHook.
+#
+# `flx --print-env` prints the path of the captured Bash script instead; direnvrc loads it.
+set -euo pipefail
+
+refresh=
+print_env=
+case ${1-} in
+  --refresh)
+    refresh=1
+    shift
+    ;;
+  --print-env)
+    print_env=1
+    shift
+    ;;
+esac
+if [[ -z $print_env ]] && (($# == 0)); then
+  echo "usage: flx [--refresh] <command> [args...] | flx --print-env" >&2
+  exit 2
+fi
+
+root=$PWD
+while [[ ! -e $root/flake.nix ]]; do
+  if [[ -z $root || $root == / ]]; then
+    echo "flx: no flake.nix in $PWD or its parents" >&2
+    exit 1
+  fi
+  root=${root%/*}
+done
+
+# Flakes in a Git repository only see tracked files, so only those belong in the key.
+key=$(
+  cd "$root"
+  {
+    if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+      git ls-files -z -- '*.nix' flake.lock
+    else
+      find . \( -name '*.nix' -o -name flake.lock \) -print0
+    fi
+  } | while IFS= read -r -d '' file; do
+    if [[ -f $file ]]; then shasum -a 256 "$file"; fi
+  done | sort | shasum -a 256 | cut -c1-64
+)
+cache=${XDG_CACHE_HOME:-$HOME/.cache}/flx/$(printf %s "$root" | shasum -a 256 | cut -c1-16)
+env=$cache/env.sh
+
+if [[ -n $refresh || ! -f $env || $(head -n 1 "$env") != "# $key" ]]; then
+  mkdir -p "$cache"
+  echo "flx: preparing the dev shell of $root" >&2
+  new=$(mktemp)
+  echo "# $key" >"$new"
+  jdix nix print-dev-env --profile "$cache/profile" "$root" >>"$new"
+  mv -f "$new" "$env"
+fi
+
+if [[ -n $print_env ]]; then
+  echo "$env"
+  exit
+fi
+
+# stdenv's functions need bash 4 or newer, which the shell brings along; /bin/bash is 3.2.
+shell=$(sed -n "s/^BASH='\(.*\)'\$/\1/p" "$env" | head -n 1)
+
+# The captured script moves the temporary directory; put the caller's back.
+# shellcheck disable=SC2016
+exec "${shell:?flx: no bash in $env}" --noprofile --norc -c '
+  saved=$(export -p | grep -E "^declare -x (TMP|TMPDIR|TEMP|TEMPDIR)=" || true)
+  source "$0" >&2 || exit
+  unset NIX_BUILD_TOP TMP TMPDIR TEMP TEMPDIR
+  eval "$saved"
+  unset saved
+  exec "$@"
+' "$env" "$@"

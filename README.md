@@ -68,6 +68,8 @@ On macOS, bootstrap also links `config/git/darwin.gitconfig` (Secretive SSH sign
 
 Bootstrap links `config/nix` to `~/.config/nix`, which enables `nix-command` and flakes, and installs nil, nixd, and alejandra into the user's `nix profile` as `nix:` packages. The `nix:` manager needs those features, so a dry run on a new Mac fails until the link exists; run `mise bootstrap dotfiles apply` first. Project toolchains belong in each project's flake.
 
+Bootstrap also links `bin/flx` to `~/.local/bin/flx`. `flx <command>` runs a command in the dev shell of the enclosing flake through jdix. It prepares the shell once and reuses it until a tracked `.nix` file or `flake.lock` changes; `flx --refresh <command>` prepares it again. `use flake` in an `.envrc` loads the same shell and supports only the flake's default one.
+
 ## Updates and checks
 
 ```sh
@@ -88,7 +90,7 @@ python3 -B -m unittest discover -s tests
 ```
 
 They cover only the imperative parts: the Vite+ install task, the `vp` plugin,
-and the Zsh scripts. What the mise config declares (links, packages,
+the Zsh scripts, and `flx`. What the mise config declares (links, packages,
 repositories, settings) is mise's to guarantee and has no tests here. They use
-temporary homes and replace curl and `vp` with the scripts in
+temporary homes and replace curl, `vp`, and jdix with the scripts in
 `tests/fixtures`. CI runs them on macOS and Linux.
